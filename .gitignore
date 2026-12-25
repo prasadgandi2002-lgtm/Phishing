@@ -1,0 +1,51 @@
+
+# Environment Variables and Credentials
+.env
+.env.*
+!.env.example
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Local Database
+db.sqlite3
+db.sqlite3-journal
+
+# Django Generated Static Files
+staticfiles/
+
+# Temporary Files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Jupyter Notebook Cache
+.ipynb_checkpoints/
+
+# IDE Configuration
+.vscode/
+.idea/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python Build Files
+build/
+dist/
+*.egg-info/
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/

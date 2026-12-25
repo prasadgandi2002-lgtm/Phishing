@@ -1,0 +1,44 @@
+
+services:
+  - type: web
+    name: phishkannet
+    runtime: python
+    plan: free
+
+    buildCommand: bash build.sh
+
+    startCommand: python manage.py migrate --noinput && gunicorn PhishKANNetProject.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 180
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+
+      - key: SECRET_KEY
+        generateValue: true
+
+      - key: DEBUG
+        value: "False"
+
+      - key: URLQUERY_API_KEY
+        sync: false
+
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+
+      - key: PHISH_ENABLE_LIVE
+        value: "False"
+
+      - key: PHISH_EXTERNAL_LOOKUPS
+        value: "True"
+
+      - key: PHISH_API_BATCH_LOOKUPS
+        value: "False"
+
+      - key: OMP_NUM_THREADS
+        value: "1"
+
+      - key: MKL_NUM_THREADS
+        value: "1"
+
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
